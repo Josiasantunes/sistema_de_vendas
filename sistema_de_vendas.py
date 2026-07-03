@@ -5,7 +5,7 @@ estoque_produtos = {
 }
 
 carrinho = []
-
+subtotal = 0
 while True:
 
     print("*"*30)
@@ -49,16 +49,39 @@ while True:
     elif opcao == 3:
         if carrinho:
             print(" vizualizando carrinho!")
-            subtotal = 0
             for i in carrinho:
                 print(f"{i["qtd"]}x {i["nome"]} no valor de R${i["preco"]}(cada)\ntotal R${i["preco_total"]}")
-                subtotal += i["preco_total"]
+                if subtotal != i["preco_total"]:
+                    subtotal += i["preco_total"]
                 print(f"Subtotal da compra R$ {subtotal}")
             else:
                 print("carrinho vazio!")
 
     elif opcao == 4:
             print("Finalizando Compra!")
+            if not carrinho:
+                print(" o seu carrinho ainda esta vazio,nao e possivel finalizar a compra")
+            else:
+                desconto = 0
+                cupom = input("digite o cupom de desconto ou caso nao tenha um,pressione enter.")
+                if cupom == "DEV10":
+                    desconto = subtotal * 0.1
+                    print("cupom invalido: voce obteve 10% de desconto")
+                elif cupom == "DEV20" and subtotal > 500:
+                    desconto = subtotal * 0.2
+                    print("cupom valido: voce obteve 20% de desconto")
+                elif len (cupom) == 0: # len conta os caracteres
+                    print("nenhum cupom foi adicionado")
+                else:
+                    print("cupom invalido.nenhum desconto foi adicionado")
+
+
+                print("-------RESUMO DO PEDIDO-------")
+                print(f" subtotal da compra : R${subtotal:.2f}")
+                print(f"desconto : R${desconto:.2f}")
+                print(f"valor final : R${ subtotal-desconto :.2f}")
+                print("-" * 30)
+                carrinho.clear()
 
 
 
